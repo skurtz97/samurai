@@ -1,4 +1,5 @@
-/* Modified for z/OS C23 fork; see LICENSE for copyright details. */
+/* Modified 2026 by Sean Kurtz for C23 and z/OS; see LICENSE for copyright
+ * details. */
 #define _POSIX_C_SOURCE 200809L
 #include <errno.h>
 #include <inttypes.h>

@@ -1,5 +1,6 @@
 /* Based on musl's src/search/tsearch.c, by Szabolcs Nagy.
- * Modified for z/OS C23 fork; see LICENSE for copyright details. */
+ * Modified 2026 by Sean Kurtz for C23 and z/OS; see LICENSE for copyright
+ * details. */
 #include <stdlib.h>
 #include <string.h>
 #include "tree.h"

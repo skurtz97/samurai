@@ -45,8 +45,9 @@ Measured on z/OS 3.1/3.2 (IBM z16, 100 edges, `-j 1`):
 
 ## License
 
-This fork retains the original samurai `LICENSE` (ISC, Apache 2.0, and MIT
-notices). See `LICENSE` for full details.
+Ported to C23 and rewritten for z/OS by Sean Kurtz (2026). This fork retains
+the original samurai `LICENSE` (ISC, Apache 2.0, and MIT notices) verbatim.
+See `LICENSE` for full details.
 
 ## Status
 

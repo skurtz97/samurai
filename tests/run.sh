@@ -1,4 +1,5 @@
 #!/bin/sh
+# Copyright © 2026 Sean Kurtz
 # Test suite for samurai (z/OS C23 process-economics fork).
 # Runs on both Linux and z/OS (under /bin/sh or zash).
 set -u

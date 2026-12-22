@@ -1,4 +1,5 @@
 /*
+ * Copyright © 2026 Sean Kurtz
  * z/OS platform layer for samurai (64-bit ASCII, no zoslib).
  *
  * Key z/OS process-economics and runtime design:

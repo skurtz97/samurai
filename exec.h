@@ -1,4 +1,5 @@
 /*
+ * Copyright © 2026 Sean Kurtz
  * Direct command execution, cached $PATH resolution, in-process trivial
  * builtins, and SAMU_PROCSTAT accounting for z/OS process economics.
  * See LICENSE for copyright details.
