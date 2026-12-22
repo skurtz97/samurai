@@ -1,4 +1,4 @@
-# Copyright © 2026 Sean Kurtz
+# Copyright (c) 2026 Sean Kurtz
 # zopen build configuration for samurai (z/OS process-economics fork).
 #
 # The source tree is the port: ZOPEN_DEV_TYPE=LOCAL builds this checkout so
