@@ -1,2 +1,6 @@
 *.o
+*.txt
+/build
+/tests/out
 /samu
+/samu-*

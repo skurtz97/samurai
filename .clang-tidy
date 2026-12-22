@@ -1,0 +1,81 @@
+---
+Checks: >
+  -*,
+  bugprone-*,
+  clang-analyzer-*,
+  cert-*,
+  misc-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-assignment-in-if-condition,
+  -bugprone-branch-clone,
+  -bugprone-narrowing-conversions,
+  -bugprone-reserved-identifier,
+  -bugprone-multi-level-implicit-pointer-conversion,
+  -bugprone-suspicious-string-compare,
+  -bugprone-signal-handler,
+  -bugprone-switch-missing-default-case,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-signed-bitwise,
+  -cert-dcl37-c,
+  -cert-dcl51-cpp,
+  -cert-err33-c,
+  -cert-err34-c,
+  -cert-msc24-c,
+  -cert-msc33-c,
+  -cert-sig30-c,
+  -cert-str34-c,
+  -clang-analyzer-optin.performance.Padding,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  -clang-analyzer-valist.Uninitialized,
+  -misc-include-cleaner,
+  -misc-no-recursion,
+  -misc-header-include-cycle,
+  -performance-no-int-to-ptr,
+  -readability-braces-around-statements,
+  -readability-function-cognitive-complexity,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -readability-else-after-return,
+  -readability-isolate-declaration,
+  -readability-non-const-parameter,
+  -readability-avoid-unconditional-preprocessor-if,
+  -readability-avoid-nested-conditional-operator,
+  -readability-uppercase-literal-suffix,
+  -readability-math-missing-parentheses,
+  -readability-redundant-declaration,
+  -readability-named-parameter,
+  -readability-suspicious-call-argument,
+  -readability-function-size,
+  -readability-inconsistent-declaration-parameter-name,
+  -readability-implicit-bool-conversion
+
+WarningsAsErrors: '*'
+HeaderFilterRegex: '^.*\.h$'
+FormatStyle: file
+SystemHeaders: false
+
+CheckOptions:
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.LocalVariableCase: lower_case
+  readability-identifier-naming.GlobalVariableCase: lower_case
+  readability-identifier-naming.StructCase: lower_case
+  readability-identifier-naming.UnionCase: lower_case
+  readability-identifier-naming.EnumCase: lower_case
+  readability-identifier-naming.MemberCase: lower_case
+  readability-identifier-naming.TypedefCase: lower_case
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+  readability-identifier-naming.EnumConstantCase: UPPER_CASE
+  readability-identifier-naming.GlobalConstantCase: lower_case
+  readability-identifier-naming.ConstantCase: lower_case
+  readability-identifier-naming.ConstantIgnoredRegexp: '^[A-Z][A-Z0-9_]*$'
+  readability-identifier-naming.GlobalConstantIgnoredRegexp: '^[A-Z][A-Z0-9_]*$'
+  readability-identifier-naming.MacroDefinitionIgnoredRegexp: '^_.*$'
+  bugprone-signed-char-misuse.CharTypdefsToIgnore: ''
+  bugprone-sizeof-expression.WarnOnSizeOfIntegerExpression: true
+  misc-unused-parameters.StrictMode: false
+...
