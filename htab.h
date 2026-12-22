@@ -1,9 +1,16 @@
-#include <stdint.h>  /* for uint64_t */
+/* Modified for z/OS C23 fork; see LICENSE for copyright details. */
+#ifndef SAMU_HTAB_H
+#define SAMU_HTAB_H
+
+#include <stddef.h>
+#include <stdint.h>
+
+struct hashtable;
 
 struct hashtablekey {
-	uint64_t hash;
-	const char *str;
-	size_t len;
+    uint64_t hash;
+    const char *str;
+    size_t len;
 };
 
 void htabkey(struct hashtablekey *, const char *, size_t);
@@ -14,3 +21,5 @@ void **htabput(struct hashtable *, struct hashtablekey *);
 void *htabget(struct hashtable *, struct hashtablekey *);
 
 uint64_t rapidhashv1(const void *, size_t);
+
+#endif /* SAMU_HTAB_H */

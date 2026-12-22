@@ -1,10 +1,16 @@
+/* Modified for z/OS C23 fork; see LICENSE for copyright details. */
+#ifndef SAMU_BUILD_H
+#define SAMU_BUILD_H
+
+#include <stddef.h>
+
 struct node;
 
 struct buildoptions {
-	size_t maxjobs, maxfail;
-	_Bool verbose, explain, keepdepfile, keeprsp, dryrun;
-	const char *statusfmt;
-	double maxload;
+    size_t maxjobs, maxfail;
+    bool verbose, explain, keepdepfile, keeprsp, dryrun;
+    const char *statusfmt;
+    double maxload;
 };
 
 extern struct buildoptions buildopts;
@@ -15,3 +21,5 @@ void buildreset(void);
 void buildadd(struct node *);
 /* execute rules to build the scheduled targets */
 void build(void);
+
+#endif /* SAMU_BUILD_H */
