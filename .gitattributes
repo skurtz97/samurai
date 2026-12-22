@@ -1,0 +1,3 @@
+# On z/OS, check text out in ISO8859-1, tagged so, for the 64-bit ASCII build,
+# as https://zopen.community/Guides/GitOnZOS documents.
+* text eol=lf zos-working-tree-encoding=ISO8859-1
