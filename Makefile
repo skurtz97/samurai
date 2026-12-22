@@ -1,5 +1,5 @@
 .POSIX:
-.PHONY: all zos zos-check asan check format format-check tidy install clean
+.PHONY: all zos zos-check zos-install asan check format format-check tidy install clean
 
 VERSION = 1.2-zos.1
 OS = posix
@@ -86,6 +86,9 @@ zos:
 
 zos-check: zos
 	SAMU=./samu sh tests/run.sh
+
+zos-install: zos
+	$(MAKE) OS=zos CC="$(ZCC)" CFLAGS="$(ZCFLAGS)" CPPFLAGS="$(ZCPPFLAGS)" LDFLAGS="$(ZLDFLAGS)" LDLIBS="" PREFIX="$(PREFIX)" DESTDIR="$(DESTDIR)" install
 
 asan: $(COMMON_SRC) os-posix.c $(HDR)
 	$(CC) -std=c23 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer \
