@@ -1,7 +1,7 @@
 .POSIX:
 .PHONY: all zos zos-check zos-install asan check format format-check tidy install clean
 
-VERSION = 1.2-zos.1
+VERSION = 1.2.1
 OS = posix
 PREFIX = /usr/local
 BINDIR = $(PREFIX)/bin
