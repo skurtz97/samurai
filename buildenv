@@ -1,0 +1,61 @@
+# zopen build configuration for samurai (z/OS process-economics fork).
+#
+# The source tree is the port: ZOPEN_DEV_TYPE=LOCAL builds this checkout so
+# `zopen build` and `make zos` test the same commit.
+SAMU_VERSION="$(sed -n 's/^VERSION = \(.*\)$/\1/p' Makefile)"
+
+export ZOPEN_PROJECT_NAME="samurai"
+export ZOPEN_NAME="samurai"
+export ZOPEN_BUILD_LINE="DEV"
+export ZOPEN_DEV_TYPE="LOCAL"
+export ZOPEN_CATEGORIES="development"
+# samu links against z/OS Language Environment libc only; no runtime deps
+# and no zoslib dependency.
+export ZOPEN_RUNTIME_DEPS=""
+export ZOPEN_DEV_DEPS="make"
+export ZOPEN_STABLE_DEPS="make"
+export ZOPEN_COMP="CLANG"
+export ZOPEN_DONT_ADD_ZOSLIB_DEP="1"
+
+# Strictly POSIX Makefile; no configure script.
+export ZOPEN_CONFIGURE="skip"
+
+# Pin our own C23 64-bit ASCII Open XL flags via the zos target.
+export ZOPEN_MAKE_MINIMAL="1"
+export ZOPEN_MAKE_OPTS='zos ZCC="${CC:-/usr/lpp/IBM/cnw/v2r2/openxl/bin/ibm-clang}"'
+export ZOPEN_CHECK="make"
+export ZOPEN_CHECK_MINIMAL="1"
+export ZOPEN_CHECK_OPTS='zos-check ZCC="${CC:-/usr/lpp/IBM/cnw/v2r2/openxl/bin/ibm-clang}"'
+export ZOPEN_INSTALL_MINIMAL="1"
+export ZOPEN_INSTALL_OPTS='install PREFIX=$ZOPEN_INSTALL_DIR'
+
+zopen_check_results()
+{
+  chk="$1/$2_check.log"
+
+  awk '
+    /^samurai tests: [0-9]+ passed, [0-9]+ skipped, [0-9]+ failed/ {
+      passed = $3
+      skipped = $5
+      failed = $7
+      seen = 1
+    }
+    END {
+      if (!seen) {
+        passed = 0
+        skipped = 0
+        failed = 1
+      }
+      total = passed + skipped + failed
+      print "actualFailures:" failed
+      print "totalTests:" total
+      print "expectedFailures:0"
+      print "expectedTotalTests:15"
+    }
+  ' "$chk"
+}
+
+zopen_get_version()
+{
+  echo "$SAMU_VERSION"
+}

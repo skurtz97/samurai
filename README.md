@@ -1,10 +1,52 @@
-# samurai
+# samurai (z/OS C23 fork)
 
-[![builds.sr.ht status](https://builds.sr.ht/~mcf/samurai.svg)](https://builds.sr.ht/~mcf/samurai)
-[![GitHub build status](https://github.com/michaelforney/samurai/workflows/build/badge.svg)](https://github.com/michaelforney/samurai/actions)
+samurai is a ninja-compatible build tool with a focus on simplicity, speed,
+and portability. This fork is upgraded to strict C23 and rewritten for z/OS
+process economics (64-bit ASCII, native `spawn()`, direct command execution,
+cached `$PATH`, in-process trivial builtins, zero `fork()`, no `zoslib`).
 
-samurai is a ninja-compatible build tool written in C99 with a focus on
-simplicity, speed, and portability.
+## z/OS process economics
+
+On z/OS, `fork()` copies the parent's address space (~0.4 ms/MB) and spawning
+`/bin/sh -c` for every build edge adds an extra EBCDIC process/enclave plus
+repeated `$PATH` `stat()` calls. This fork addresses those costs directly:
+
+- **Native z/OS `spawn()` (`os-zos.c`)**: Zero `fork()` calls; passes `fd_map`
+  directly using a single cached `/dev/null` descriptor and honors
+  `_BPX_SHAREAS`, `_BPX_SPAWN_SCRIPT`, and `STEPLIB`.
+- **Direct command execution (`exec.c`)**: Parses simple commands (including
+  quoting, leading `VAR=val` environment overrides, and CMake/Meson's
+  `: && cmd` / `true && cmd` prefixes) and spawns executables directly via a
+  cached `$PATH` hash table, bypassing `/bin/sh -c`. Falls back to `/bin/sh -c`
+  for pipelines, redirections, globs, expansions, and shell keywords.
+- **In-process trivial builtins**: Executes `:`, `true`, `rm -f`, `mkdir -p`,
+  and `touch` in-process with zero process creation.
+- **Process accounting**: Set `SAMU_PROCSTAT=1` to print `direct`, `shell`,
+  `builtin`, and `path_cache` counts on `stderr` at exit.
+- **z/OS runtime layer**: Zero-syscall online CPU count via MVS control blocks
+  (`PSA -> CVT -> CSD -> CSDCPUOL`), writer-aware child output pipe tagging
+  (IBM-1047 for `/bin/` utilities, ISO8859-1 for ASCII tools), ISO8859-1 text
+  tagging for `.ninja_log` / `rspfile`, and binary tagging for `.ninja_deps`.
+- **zopen port**: Includes an in-tree `buildenv` (`ZOPEN_COMP="CLANG"`,
+  `ZOPEN_DONT_ADD_ZOSLIB_DEP="1"`) and strictly POSIX `Makefile`.
+
+Measured on z/OS 3.1/3.2 (IBM z16, 100 edges, `-j 1`):
+
+| Mode | Wall time | `SAMU_PROCSTAT=1` |
+| --- | --- | --- |
+| Traditional `/bin/sh -c` | 0.33 s | `direct=0 shell=100 builtin=0` |
+| Direct `spawn()` (no `/bin/sh`) | 0.12 s | `direct=100 shell=0 builtin=0` |
+| In-process builtins (`touch`) | 0.00 s | `direct=0 shell=0 builtin=100` |
+
+## Building
+
+- Linux (Clang C23): `make`, `make check`, `make asan`, `make tidy`, `make format-check`
+- z/OS (IBM Open XL C/C++ 2.2+): `make zos`, `make zos-check`, or `zopen build`
+
+## License
+
+This fork retains the original samurai `LICENSE` (ISC, Apache 2.0, and MIT
+notices). See `LICENSE` for full details.
 
 ## Status
 
